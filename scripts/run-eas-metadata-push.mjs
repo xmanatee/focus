@@ -26,13 +26,10 @@ function runEasMetadataPush() {
   const { cli } = JSON.parse(
     readFileSync(new URL('../eas.json', import.meta.url), 'utf8'),
   );
-  const command = 'npm';
+  const command = 'pnpm';
   const args = [
-    'exec',
-    '--yes',
-    '--package',
-    `eas-cli@${cli.version}`,
-    '--',
+    `--package=eas-cli@${cli.version}`,
+    'dlx',
     'eas',
     'metadata:push',
     '--non-interactive',

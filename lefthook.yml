@@ -2,11 +2,11 @@ pre-commit:
   parallel: true
   commands:
     biome:
-      run: npx @biomejs/biome check --apply --no-errors-on-unmatched {staged_files}
+      run: pnpm exec biome check --apply --no-errors-on-unmatched {staged_files}
     # The checks below read the whole project, so they run only when a commit stages code.
     tsc:
       glob: &code "*.{ts,tsx,js,jsx,mjs,cjs,json}"
-      run: npx tsc --noEmit
+      run: pnpm exec tsc --noEmit
     line-limit:
       glob: *code
       run: node scripts/check-line-limit.mjs
@@ -15,12 +15,12 @@ pre-commit:
       run: node scripts/check-antipatterns.mjs
     test:
       glob: *code
-      run: npx vitest run
+      run: pnpm exec vitest run
     knip:
       glob: *code
-      run: npx knip
+      run: pnpm exec knip
 
 commit-msg:
   commands:
     commitlint:
-      run: npx commitlint --edit {1}
+      run: pnpm exec commitlint --edit {1}

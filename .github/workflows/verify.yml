@@ -26,13 +26,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 12.11.2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: pnpm
       - name: Install exact dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Check
-        run: npm run check
+        run: pnpm check
       - name: Build
-        run: npm run build
+        run: pnpm build

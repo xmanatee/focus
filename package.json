@@ -6,6 +6,7 @@
   "engines": {
     "node": ">=22.13.0"
   },
+  "packageManager": "pnpm@12.11.2",
   "scripts": {
     "start": "node scripts/expo.mjs start",
     "build": "node scripts/expo.mjs export --platform android --platform ios --output-dir dist",
@@ -16,10 +17,9 @@
     "format": "biome format . --write",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run typecheck && npm run lint && npm run check-lines && npm run check-antipatterns && npm run check-native && npm run check-release && npm run check-unused && npm test",
-    "check:all": "npm run check && npm run build && npm run android:verify",
+    "check": "pnpm typecheck && pnpm lint && pnpm check-lines && pnpm check-antipatterns && pnpm check-native && pnpm check-release && pnpm check-unused && pnpm test",
+    "check:all": "pnpm check && pnpm build && pnpm android:verify",
     "check-antipatterns": "node scripts/check-antipatterns.mjs",
-    "check-deps": "npm ls",
     "check-lines": "node scripts/check-line-limit.mjs",
     "check-native": "node scripts/check-native-structure.mjs",
     "check-release": "node scripts/check-release-distribution.mjs",
@@ -89,15 +89,5 @@
         "enabled": false
       }
     }
-  },
-  "overrides": {
-    "@bacons/xcode": "1.0.0-alpha.33",
-    "@expo/plist": "0.8.1",
-    "glob": "13.0.6",
-    "metro": "0.84.5",
-    "metro-config": "0.84.5",
-    "metro-transform-worker": "0.84.5",
-    "tinypool": "2.1.2",
-    "uuid": "11.1.1"
   }
 }

@@ -39,10 +39,14 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 12.11.2
+
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Determine release version
         id: release
@@ -55,13 +59,13 @@ jobs:
 
       - name: Install dependencies
         if: steps.release.outputs.should_release == 'true'
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Validate release source
         if: steps.release.outputs.should_release == 'true'
         run: |
-          npm run check
-          npm run build
+          pnpm check
+          pnpm build
 
       - name: Create release tag
         if: steps.release.outputs.should_release == 'true'
@@ -97,16 +101,20 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
 
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 12.11.2
+
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Validate metadata
-        run: npm exec --yes --package "eas-cli@$EAS_CLI_VERSION" -- eas metadata:lint
+        run: pnpm --package="eas-cli@$EAS_CLI_VERSION" dlx eas metadata:lint
 
       - name: Push metadata to App Store Connect
         env:
@@ -116,14 +124,14 @@ jobs:
       - name: Build iOS production
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npm exec --yes --package "eas-cli@$EAS_CLI_VERSION" -- eas build --platform ios --profile production --non-interactive --wait --json > "$RUNNER_TEMP/eas-ios-build.json"
+        run: pnpm --package="eas-cli@$EAS_CLI_VERSION" dlx eas build --platform ios --profile production --non-interactive --wait --json > "$RUNNER_TEMP/eas-ios-build.json"
 
       - name: Submit iOS build to App Store Connect
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           build_id="$(node scripts/eas-build-output.mjs build-id "$RUNNER_TEMP/eas-ios-build.json" IOS)"
-          npm exec --yes --package "eas-cli@$EAS_CLI_VERSION" -- eas submit --platform ios --id "$build_id" --non-interactive --wait
+          pnpm --package="eas-cli@$EAS_CLI_VERSION" dlx eas submit --platform ios --id "$build_id" --non-interactive --wait
 
   android_apk:
     needs: validate
@@ -135,18 +143,22 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
 
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 12.11.2
+
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build signed Android APK
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npm exec --yes --package "eas-cli@$EAS_CLI_VERSION" -- eas build --platform android --profile apk --non-interactive --wait --json > "$RUNNER_TEMP/eas-apk-build.json"
+        run: pnpm --package="eas-cli@$EAS_CLI_VERSION" dlx eas build --platform android --profile apk --non-interactive --wait --json > "$RUNNER_TEMP/eas-apk-build.json"
 
       - name: Download Android APK
         run: |
@@ -214,10 +226,14 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
 
+      - uses: pnpm/action-setup@f40ffcd9367d9f12939873eb1018b921a783ffaa
+        with:
+          version: 12.11.2
+
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
         with:
@@ -225,12 +241,12 @@ jobs:
           java-version: 17
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build signed Android App Bundle
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: npm exec --yes --package "eas-cli@$EAS_CLI_VERSION" -- eas build --platform android --profile production --non-interactive --wait --json > "$RUNNER_TEMP/eas-aab-build.json"
+        run: pnpm --package="eas-cli@$EAS_CLI_VERSION" dlx eas build --platform android --profile production --non-interactive --wait --json > "$RUNNER_TEMP/eas-aab-build.json"
 
       - name: Download and verify Android App Bundle
         run: |

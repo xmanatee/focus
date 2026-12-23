@@ -18,7 +18,7 @@ Apple requires `icon.png` (1024×1024) and a splash image. To render:
 rsvg-convert -w 1024 -h 1024 icon-concept.svg > icon.png
 
 # Or using a headless browser (Chromium):
-npx -y svg-to-png icon-concept.svg icon.png 1024 1024
+pnpm dlx svg-to-png icon-concept.svg icon.png 1024 1024
 ```
 
 Then update `app.json` to point `expo.icon` and `expo.splash.image` at the

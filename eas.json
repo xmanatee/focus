@@ -5,6 +5,7 @@
   },
   "build": {
     "development": {
+      "pnpm": "12.11.2",
       "developmentClient": true,
       "distribution": "internal",
       "android": {
@@ -19,6 +20,7 @@
       }
     },
     "apk": {
+      "pnpm": "12.11.2",
       "distribution": "internal",
       "env": {
         "SHARP_IGNORE_GLOBAL_LIBVIPS": "true",
@@ -30,6 +32,7 @@
       }
     },
     "production": {
+      "pnpm": "12.11.2",
       "env": {
         "SHARP_IGNORE_GLOBAL_LIBVIPS": "true",
         "EXPO_NO_TELEMETRY": "1"

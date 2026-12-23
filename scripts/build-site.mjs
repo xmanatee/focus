@@ -5,7 +5,12 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = join(root, 'site');
 const output = join(root, 'dist/site');
-const excluded = new Set(['package.json', 'package-lock.json', 'node_modules']);
+const excluded = new Set([
+  'package.json',
+  'pnpm-lock.yaml',
+  'pnpm-workspace.yaml',
+  'node_modules',
+]);
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 for (const name of await readdir(source)) {

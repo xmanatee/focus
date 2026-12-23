@@ -23,7 +23,6 @@ android/local.properties
 
 # Logs
 *.log
-npm-debug.*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*

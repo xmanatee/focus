@@ -98,9 +98,9 @@ Keep the no account, no analytics, no server, iCloud-only remote storage claims 
 Run:
 
 ```sh
-npm run lint
-npm run check-lines
-npm test
+pnpm lint
+pnpm check-lines
+pnpm test
 ```
 
 - [x] **Step 2: Serve static site**
