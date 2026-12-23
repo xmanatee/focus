@@ -3,15 +3,21 @@ pre-commit:
   commands:
     biome:
       run: npx @biomejs/biome check --apply --no-errors-on-unmatched {staged_files}
+    # The checks below read the whole project, so they run only when a commit stages code.
     tsc:
+      glob: &code "*.{ts,tsx,js,jsx,mjs,cjs,json}"
       run: npx tsc --noEmit
     line-limit:
+      glob: *code
       run: node scripts/check-line-limit.mjs
     antipatterns:
+      glob: *code
       run: node scripts/check-antipatterns.mjs
     test:
+      glob: *code
       run: npx vitest run
     knip:
+      glob: *code
       run: npx knip
 
 commit-msg:
