@@ -1,0 +1,5 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Release verification covers only the site; the mobile app moves with its own device checks.",
+  "includePaths": [".nvmrc", "site/**"]
+}
